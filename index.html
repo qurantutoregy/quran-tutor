@@ -33,7 +33,9 @@
     <h1>Quran Tutor</h1>
     <p class="tagline">Recitations &amp; Reflections on the Ayahs</p>
     <p class="sub">Clear Tajweed and memorization tips in simple English — made for non-Arabic speakers, one lesson at a time.</p>
-    <a class="button" href="https://www.instagram.com/qurantutoregy/" target="_blank" rel="noopener">Follow @qurantutoregy on Instagram</a>
+    <a class="button preply-hero" id="preply-link" href="https://preply.com/en/tutor/70002" target="_blank" rel="noopener"><img class="preply-hero-icon" src="assets/preply.ico" alt="Preply" width="34" height="34">Study with me on Preply</a>
+    <br>
+    <a class="button button-hero-outline" href="https://www.instagram.com/qurantutoregy/" target="_blank" rel="noopener">Follow @qurantutoregy on Instagram</a>
     <p class="note">Purely educational content.</p>
   </section>
 
@@ -95,30 +97,13 @@
 
   <section id="book" class="section contact">
     <h2>Learn With Me</h2>
-    <p class="section-intro">Want to learn the Quran and Tajweed one to one? You can study with me on Preply — book a trial lesson there — or send me a message below and I will reply to your email personally.</p>
+    <p class="section-intro">Want to learn the Quran and Tajweed one to one? Study with me on Preply — book a trial lesson with the button at the top of this page — or reach me directly:</p>
     <div class="contact-actions">
-      <div class="contact-row">
-        <a class="button" id="preply-link" href="https://preply.com/en/tutor/70002" target="_blank" rel="noopener"><img class="btn-icon" src="assets/preply.ico" alt="Preply" width="20" height="20">Study with me on Preply</a>
-      </div>
       <div class="contact-row">
         <a class="button button-outline" href="mailto:qurantutoregy@gmail.com">Email me</a>
         <a class="button button-outline" href="https://www.instagram.com/qurantutoregy/" target="_blank" rel="noopener">Message me on Instagram</a>
       </div>
     </div>
-    <form class="contact-form" id="contact-form" novalidate>
-      <label>Your name
-        <input type="text" name="name" required autocomplete="name">
-      </label>
-      <label>Your email
-        <input type="email" name="email" required autocomplete="email">
-      </label>
-      <label>Your message
-        <textarea name="message" rows="5" required placeholder="Tell me your level and what you would like to learn"></textarea>
-      </label>
-      <input type="text" name="company" class="hidden-field" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <button class="button" type="submit">Send message</button>
-      <p class="form-note" id="form-status">Messages go to qurantutoregy@gmail.com and are answered personally.</p>
-    </form>
   </section>
 
   <section class="follow">
@@ -144,37 +129,6 @@
       } else {
         fetch(API + "/api/track/preply", {method: "POST", headers: {"Content-Type": "application/json"}, body: payload, keepalive: true}).catch(function(){});
       }
-    });
-  }
-  var form = document.getElementById("contact-form");
-  var status = document.getElementById("form-status");
-  if (form) {
-    form.addEventListener("submit", function(e){
-      e.preventDefault();
-      var data = {
-        name: form.elements["name"].value.trim(),
-        email: form.elements["email"].value.trim(),
-        message: form.elements["message"].value.trim(),
-        company: form.elements["company"].value
-      };
-      if (!data.name || !data.email || !data.message) {
-        status.textContent = "Please fill in your name, email and message.";
-        return;
-      }
-      status.textContent = "Sending…";
-      fetch(API + "/api/contact", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(data)})
-        .then(function(r){ return r.json().then(function(j){ return {ok: r.ok, j: j}; }); })
-        .then(function(res){
-          if (res.ok) {
-            form.reset();
-            status.textContent = "Thank you — your message was sent. I will reply to your email soon, in-shaa-Allah.";
-          } else {
-            status.textContent = "Sorry, sending failed. Please email me directly at qurantutoregy@gmail.com.";
-          }
-        })
-        .catch(function(){
-          status.textContent = "Sorry, sending failed. Please email me directly at qurantutoregy@gmail.com.";
-        });
     });
   }
 })();
