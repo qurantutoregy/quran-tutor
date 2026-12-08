@@ -61,6 +61,9 @@ a{color:var(--emerald-2)}
 .contact-row .button{margin-top:0}
 .button-outline{background:transparent;color:var(--emerald);border:2px solid var(--gold)}
 .button-outline:hover{background:#f7ecd0}
+.faq-item{background:#fff;border:1px solid #e7dfc8;border-left:4px solid var(--gold);border-radius:10px;padding:16px 20px;margin-top:14px;text-align:left}
+.faq-item summary{color:var(--emerald);font-weight:bold;font-size:1.05rem;cursor:pointer}
+.faq-item p{color:#39443e;margin-top:8px}
 footer{text-align:center;padding:26px 16px;color:var(--muted);font-size:.92rem}
 footer a{color:var(--emerald-2)}
 @media (max-width:560px){
