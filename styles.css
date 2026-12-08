@@ -49,7 +49,11 @@ a{color:var(--emerald-2)}
 .follow h2{font-size:1.9rem}
 .follow p{color:#e9e2cd;margin-top:8px}
 .contact{text-align:center}
-.contact-actions{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:24px}
+.contact-actions{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:24px}
+.contact-row{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+.contact-row .button{margin-top:0}
+#preply-link{display:inline-flex;align-items:center;gap:9px}
+.btn-icon{border-radius:5px;background:#fff;padding:1px}
 .button-outline{background:transparent;color:var(--emerald);border:2px solid var(--gold)}
 .button-outline:hover{background:#f7ecd0}
 .contact-form{max-width:560px;margin:36px auto 8px;background:#fff;border:1px solid #e7dfc8;border-top:4px solid var(--gold);border-radius:12px;padding:28px;text-align:left}
