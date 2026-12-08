@@ -21,6 +21,7 @@
   <nav>
     <a href="#learn">What You'll Learn</a>
     <a href="#series">Lesson Series</a>
+    <a href="#book">Book a Lesson</a>
     <a href="#verse">About</a>
     <a class="nav-cta" href="https://www.instagram.com/qurantutoregy/" target="_blank" rel="noopener">Instagram</a>
   </nav>
@@ -92,6 +93,30 @@
     </div>
   </section>
 
+  <section id="book" class="section contact">
+    <h2>Learn With Me</h2>
+    <p class="section-intro">Want to learn the Quran and Tajweed one to one? You can study with me on Preply — book a trial lesson there — or send me a message below and I will reply to your email personally.</p>
+    <div class="contact-actions">
+      <a class="button" id="preply-link" href="https://preply.com/en/tutor/70002" target="_blank" rel="noopener">Study with me on Preply</a>
+      <a class="button button-outline" href="mailto:qurantutoregy@gmail.com">Email me</a>
+      <a class="button button-outline" href="https://www.instagram.com/qurantutoregy/" target="_blank" rel="noopener">Message me on Instagram</a>
+    </div>
+    <form class="contact-form" id="contact-form" novalidate>
+      <label>Your name
+        <input type="text" name="name" required autocomplete="name">
+      </label>
+      <label>Your email
+        <input type="email" name="email" required autocomplete="email">
+      </label>
+      <label>Your message
+        <textarea name="message" rows="5" required placeholder="Tell me your level and what you would like to learn"></textarea>
+      </label>
+      <input type="text" name="company" class="hidden-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="button" type="submit">Send message</button>
+      <p class="form-note" id="form-status">Messages go to qurantutoregy@gmail.com and are answered personally.</p>
+    </form>
+  </section>
+
   <section class="follow">
     <h2>Learn With Us on Instagram</h2>
     <p>New lessons, reels and daily stories — all in English, all educational.</p>
@@ -103,5 +128,52 @@
   <p>Quran Tutor — Recitations &amp; Reflections on the Ayahs · Tajweed &amp; Memorization Tips</p>
   <p><a href="https://www.instagram.com/qurantutoregy/" target="_blank" rel="noopener">instagram.com/qurantutoregy</a></p>
 </footer>
+<script>
+(function(){
+  var API = "https://quran-tutor-api.onrender.com";
+  var preply = document.getElementById("preply-link");
+  if (preply) {
+    preply.addEventListener("click", function(){
+      var payload = JSON.stringify({ page: location.pathname });
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon(API + "/api/track/preply", new Blob([payload], {type: "application/json"}));
+      } else {
+        fetch(API + "/api/track/preply", {method: "POST", headers: {"Content-Type": "application/json"}, body: payload, keepalive: true}).catch(function(){});
+      }
+    });
+  }
+  var form = document.getElementById("contact-form");
+  var status = document.getElementById("form-status");
+  if (form) {
+    form.addEventListener("submit", function(e){
+      e.preventDefault();
+      var data = {
+        name: form.elements["name"].value.trim(),
+        email: form.elements["email"].value.trim(),
+        message: form.elements["message"].value.trim(),
+        company: form.elements["company"].value
+      };
+      if (!data.name || !data.email || !data.message) {
+        status.textContent = "Please fill in your name, email and message.";
+        return;
+      }
+      status.textContent = "Sending…";
+      fetch(API + "/api/contact", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(data)})
+        .then(function(r){ return r.json().then(function(j){ return {ok: r.ok, j: j}; }); })
+        .then(function(res){
+          if (res.ok) {
+            form.reset();
+            status.textContent = "Thank you — your message was sent. I will reply to your email soon, in-shaa-Allah.";
+          } else {
+            status.textContent = "Sorry, sending failed. Please email me directly at qurantutoregy@gmail.com.";
+          }
+        })
+        .catch(function(){
+          status.textContent = "Sorry, sending failed. Please email me directly at qurantutoregy@gmail.com.";
+        });
+    });
+  }
+})();
+</script>
 </body>
 </html>
