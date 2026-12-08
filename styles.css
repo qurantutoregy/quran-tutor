@@ -18,6 +18,8 @@ a{color:var(--emerald-2)}
 .site-header nav a{color:#f3ecd7;text-decoration:none;font-size:.98rem}
 .site-header nav a:hover{color:var(--gold-soft)}
 .nav-cta{border:1.5px solid var(--gold);border-radius:999px;padding:5px 14px;color:var(--gold-soft)!important}
+.nav-ig{display:inline-flex;align-items:center;justify-content:center;padding:6px 11px;line-height:0}
+.nav-ig:hover{color:#fff!important}
 .hero{text-align:center;padding:64px 20px 48px;background:linear-gradient(180deg,var(--emerald) 0%,var(--emerald-2) 100%);color:#fff}
 .hero-logo{border-radius:50%;border:3px solid var(--gold);box-shadow:0 8px 30px rgba(0,0,0,.35)}
 .hero h1{font-size:2.8rem;margin-top:20px;letter-spacing:.5px}
