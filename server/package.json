@@ -1,0 +1,1 @@
+{"name":"quran-tutor-api","version":"1.0.0","description":"Backend for the Quran Tutor website: contact form storage and bot-filtered Preply click counter.","private":true,"main":"index.js","scripts":{"start":"node index.js"},"engines":{"node":">=18"},"dependencies":{"express":"^4.19.2","pg":"^8.12.0"}}
