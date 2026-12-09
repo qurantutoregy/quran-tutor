@@ -10,6 +10,11 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:Georgia,'Times New Roman',serif;background:var(--cream);color:var(--ink);line-height:1.6}
+img{max-width:100%}
+.hero h1{font-size:clamp(2rem,6vw,2.8rem)}
+.section h2{font-size:clamp(1.55rem,4.5vw,2rem)}
+.verse .arabic{font-size:clamp(1.35rem,5.5vw,1.9rem)}
+.preply-hero{max-width:100%;justify-content:center;text-align:center;font-size:clamp(1.05rem,4.6vw,1.28rem)}
 a{color:var(--emerald-2)}
 .site-header{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 24px;background:var(--emerald);border-bottom:3px solid var(--gold)}
 .brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-size:1.25rem;font-weight:bold}
@@ -22,18 +27,18 @@ a{color:var(--emerald-2)}
 .nav-ig:hover{color:#fff!important}
 .hero{text-align:center;padding:64px 20px 48px;background:linear-gradient(180deg,var(--emerald) 0%,var(--emerald-2) 100%);color:#fff}
 .hero-logo{border-radius:50%;border:3px solid var(--gold);box-shadow:0 8px 30px rgba(0,0,0,.35)}
-.hero h1{font-size:2.8rem;margin-top:20px;letter-spacing:.5px}
+.hero h1{margin-top:20px;letter-spacing:.5px}
 .tagline{color:var(--gold-soft);font-size:1.3rem;font-style:italic;margin-top:4px}
 .sub{max-width:560px;margin:16px auto 0;color:#e9e2cd;font-size:1.05rem}
 .button{display:inline-block;margin-top:26px;background:var(--gold);color:var(--emerald);font-weight:bold;text-decoration:none;padding:13px 28px;border-radius:999px;font-size:1.02rem}
 .button:hover{background:var(--gold-soft)}
 .note{margin-top:12px;font-size:.9rem;color:#cfd8cf}
 .verse{text-align:center;padding:48px 20px;background:#fff;border-bottom:1px solid #e7dfc8}
-.verse .arabic{font-size:1.9rem;line-height:2.2;color:var(--emerald)}
+.verse .arabic{line-height:2.2;color:var(--emerald)}
 .verse .translation{max-width:640px;margin:14px auto 0;font-style:italic;font-size:1.08rem}
 .verse .reference{margin-top:8px;color:var(--muted);font-size:.95rem}
 .section{max-width:960px;margin:0 auto;padding:52px 20px 8px}
-.section h2{text-align:center;color:var(--emerald);font-size:2rem;margin-bottom:8px}
+.section h2{text-align:center;color:var(--emerald);margin-bottom:8px}
 .section-intro{text-align:center;color:var(--muted);max-width:600px;margin:0 auto 8px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:28px}
 .card{background:#fff;border:1px solid #e7dfc8;border-top:4px solid var(--gold);border-radius:12px;padding:24px}
@@ -48,9 +53,9 @@ a{color:var(--emerald-2)}
 .status.published{background:#e2f0e7;color:var(--emerald)}
 .status.coming{background:#f7ecd0;color:#7a5d00}
 .follow{text-align:center;padding:56px 20px 64px;margin-top:44px;background:var(--emerald);color:#fff}
-.follow h2{font-size:1.9rem}
+.follow h2{font-size:clamp(1.5rem,4.5vw,1.9rem)}
 .follow p{color:#e9e2cd;margin-top:8px}
-.preply-hero{display:inline-flex;align-items:center;gap:13px;font-size:1.28rem;padding:17px 40px;margin-top:30px;border:3px solid var(--gold-soft);box-shadow:0 10px 28px rgba(0,0,0,.4)}
+.preply-hero{display:inline-flex;align-items:center;gap:13px;padding:17px 40px;margin-top:30px;border:3px solid var(--gold-soft);box-shadow:0 10px 28px rgba(0,0,0,.4)}
 .preply-hero:hover{background:var(--gold-soft)}
 .preply-hero-icon{width:34px;height:34px;border-radius:8px;background:#fff;padding:2px}
 .button-hero-outline{background:transparent;color:#f3ecd7;border:2px solid var(--gold);margin-top:16px}
@@ -66,8 +71,27 @@ a{color:var(--emerald-2)}
 .faq-item p{color:#39443e;margin-top:8px}
 footer{text-align:center;padding:26px 16px;color:var(--muted);font-size:.92rem}
 footer a{color:var(--emerald-2)}
+@media (max-width:860px){
+  .site-header{flex-direction:column;justify-content:center;gap:8px;padding:10px 14px;text-align:center}
+  .site-header nav{justify-content:center;gap:14px}
+  .section{padding:40px 16px 4px}
+  .cards{grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:14px}
+  .follow{padding:44px 16px 48px}
+}
 @media (max-width:560px){
-  .hero h1{font-size:2.1rem}
-  .verse .arabic{font-size:1.45rem}
-  .site-header{justify-content:center}
+  .brand{font-size:1.1rem}
+  .site-header nav a{font-size:.9rem}
+  .hero{padding:44px 14px 36px}
+  .hero-logo{width:120px;height:120px}
+  .tagline{font-size:1.1rem}
+  .sub{font-size:.98rem}
+  .button{max-width:340px}
+  .preply-hero{padding:15px 22px;width:100%}
+  .button-hero-outline{width:100%}
+  .lessons li{flex-direction:column;align-items:flex-start;gap:4px}
+  .contact-row{flex-direction:column;align-items:center;width:100%}
+  .contact-row .button{width:100%;text-align:center}
+  .faq-item{padding:14px 16px}
+  .verse{padding:36px 14px}
+  footer{font-size:.85rem;padding:22px 12px}
 }
